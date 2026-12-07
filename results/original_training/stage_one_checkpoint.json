@@ -1,0 +1,5 @@
+{
+  "checkpoint": "training\\weights\\best.pt",
+  "sha256": "2204586a3aeba0595d8a08f2486ee304489afbe24d27c4b5c44560c0602c97ca",
+  "training_seconds": 302.9
+}

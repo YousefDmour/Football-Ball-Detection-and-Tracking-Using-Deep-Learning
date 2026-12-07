@@ -1,0 +1,8 @@
+{
+  "checkpoint": "training/weights/best.pt",
+  "sha256": "24cf20a2584363cfa63180a9bcf0fa9afb34a9123462c28da7f31b8f34a1d991",
+  "training_images": 2378,
+  "validation_images": 71,
+  "expansion_sha256": "9b62b39afbedf473366e9612587ace8341fc67a157f6ef85b3e729b315293268",
+  "augmentation_sha256": "1581b94ec339c985b05f825e146e2a57c5094a3ba4dc4f4ec46c61489274f9db"
+}

@@ -1,0 +1,37 @@
+{
+  "video": "194.mp4",
+  "video_sha256": "f8016ee310e26a42d4eb1cf0b0c3752ef66d1c1bc96e57229080c7dd5a71a1d2",
+  "weights_sha256": "24cf20a2584363cfa63180a9bcf0fa9afb34a9123462c28da7f31b8f34a1d991",
+  "frames": 300,
+  "fps": 25.0,
+  "width": 1920,
+  "height": 1080,
+  "input_size": 960,
+  "device": "0",
+  "elapsed_including_encoding": 36.506728600000315,
+  "tracked_frames": 183,
+  "tolerance_pixels": 20.0,
+  "metrics": {
+    "generic": {
+      "correct": 54,
+      "wrong": 50,
+      "missed": 196,
+      "absent": 0,
+      "false_on_absent": 0
+    },
+    "fine_tuned": {
+      "correct": 86,
+      "wrong": 168,
+      "missed": 46,
+      "absent": 0,
+      "false_on_absent": 0
+    },
+    "tracked": {
+      "correct": 82,
+      "wrong": 101,
+      "missed": 117,
+      "absent": 0,
+      "false_on_absent": 0
+    }
+  }
+}

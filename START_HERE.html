@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Football Ball Detection and Tracking Using Deep Learning</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f3;color:#172f34;font:16px/1.7 Tahoma,Arial,sans-serif}main,header>div{max-width:1200px;margin:auto;padding:24px}header{background:#102e37;color:white}header small{color:#7ee3b4;letter-spacing:2px;font-weight:bold}h1{font:700 clamp(23px,3vw,38px)/1.18 Arial;margin:10px 0}h2{font-size:20px;margin:0 0 10px}p{margin:.6em 0}section,aside{background:white;padding:20px;border:1px solid #dce4df;border-radius:15px;margin-bottom:18px}.grid{display:grid;grid-template-columns:2fr 1fr;gap:18px;align-items:start}.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}button,select{font:inherit;background:#f3f8f6;border:1px solid #b1c6c0;color:#163c3d;border-radius:8px;padding:6px 10px;cursor:pointer}button:hover{background:#ddf2e9}#play{background:#006653;color:white;min-width:82px}video,canvas,img{width:100%;display:block}.stage{position:relative;background:#102e37;aspect-ratio:16/9}canvas{position:absolute;inset:0;pointer-events:none}input[type=range]{width:100%;accent-color:#006653}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:center;padding:9px 4px;border-bottom:1px solid #d9e5df}th:first-child,td:first-child{text-align:right}tr.active{background:#dff5ea}strong{color:#006653}.note{font-size:14px;color:#48636a}#state{background:#edf5f1;padding:10px;border-radius:8px}a{color:#006653}label{display:inline-flex;gap:5px;align-items:center}.metrics{display:flex;gap:12px;flex-wrap:wrap}.metrics div{flex:1;background:#edf5f1;padding:12px;border-radius:9px;text-align:center}.metrics strong{display:block;font-size:24px}@media(max-width:850px){.grid{display:block}main,header>div{padding:12px}}
+</style><script src="results/demo_data.js"></script></head>
+<body><header><div dir="ltr"><small>NEURAL NETWORKS &nbsp; / &nbsp; COMPUTER VISION</small>
+<h1>Football Ball Detection and Tracking Using Deep Learning</h1></div></header>
+<main><div class="grid"><section><h2>قارن طرق تحديد موقع الكرة</h2>
+<div class="controls"><label>المقطع<select id="clip"><option>192</option><option>194</option></select></label>
+<select id="method" aria-label="طريقة الكشف"><option value="generic">YOLOv8n العام</option><option value="fine_tuned">بعد التدريب</option><option value="threshold">بعد التدريب بعتبة 0.10</option><option value="tracked" selected>التدريب مع التتبّع</option></select></div>
+<div class="stage"><video id="video" muted playsinline></video><canvas width="960" height="540" id="overlay"></canvas></div>
+<input type="range" dir="ltr" id="seek" min="0" max="299" value="0" aria-label="الإطار">
+<div class="controls"><button id="play">تشغيل</button><button id="prev">السابق</button><button id="next">التالي</button><select id="speed" aria-label="السرعة"><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select><button id="error">حالة خطأ تالية</button></div>
+<label><input type="checkbox" checked id="truth">إظهار الموقع المرجعي بالمربّع السماوي</label>
+<p id="state" aria-live="off"></p><small>الدائرة البرتقالية تقدير النظام. اختفاؤها يعني أن الطريقة المختارة لم تُرجع موقعًا. الموقع المرجعي للتقييم فقط.</small></section>
+<aside><h2>نتائج المقطع كاملًا</h2><table><thead><tr><th>الطريقة</th><th>صحيح</th><th>خاطئ</th><th>مفقود</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="rate"></p><p class="note">نعدّ الموقع صحيحًا إذا كان مركزه ضمن 20 بكسل من المركز المرجعي في الصورة الأصلية بدقة 1920 × 1080. العينة أول 300 إطار من كل مقطع.</p>
+<p>بدّل الطريقة والفيديو متوقف لتشاهد أثر التدريب والتتبّع على الإطار نفسه. جرّب المقطع 194 لمراجعة الأخطاء.</p>
+<p class="note">العرض يعيد تشغيل نتائج محسوبة مسبقًا. لمعالجة فيديو جديد راجع دليل التشغيل.</p>
+<a href="README.md">دليل المشروع</a> · <a href="docs/course_report.md">التقرير العلمي</a> · <a href="docs/oral_exam.md">التحضير للمناقشة</a></aside></div>
+<section><h2>تقييم شبكة الكشف على 71 صورة تحقق</h2><div class="metrics" dir="ltr">
+<div>Precision<strong>77.57%</strong></div><div>Recall<strong>45.07%</strong></div><div>mAP@0.50<strong>48.87%</strong></div><div>mAP@0.50–0.95<strong>22.15%</strong></div></div>
+<p>درّبنا النموذج على 2,378 صورة. استمر التشغيل الأصلي 15 حقبة تدريبية، وكانت أفضل نتيجة تحقق في الحقبة الثامنة. تُقاس هذه المؤشرات بتداخل الصناديق، لذلك تختلف عن نسبة المراكز الصحيحة في الفيديو.</p>
+<img src="results/training_curves.png" alt="خسارة تحديد الصندوق ونتائج التحقق خلال التدريب">
+<a href="results/validation/BoxPR_curve.png">منحنى الدقة والاسترجاع</a> · <a href="results/validation/confusion_matrix.png">مصفوفة الالتباس</a></section></main>
+<script>
+if (!window.clips) {
+ document.querySelector('.grid').innerHTML='<section><h2>نتائج تجربة الفيديو</h2><p>من أصل 600 إطار، حدّد النموذج العام 265 مركزًا صحيحًا، والنموذج المدرّب 331، ومع التتبّع 351.</p><p>يتطلب التشغيل التفاعلي مقاطع وبيانات محلية غير مرفقة بالمستودع العام. يمكنك تجربة الكشف على فيديو خاص بك باتباع دليل التشغيل.</p><a href="README.md">دليل التشغيل</a> · <a href="docs/course_report.md">التقرير العلمي</a></section>';
+}
+const el=id=>document.getElementById(id), v=el('video'), ctx=el('overlay')?.getContext('2d');
+const names={generic:'النموذج العام',fine_tuned:'بعد التدريب',threshold:'عتبة 0.10',tracked:'مع التتبّع'};
+let data,i=0;
+function distance(p){const d=p[el('method').value];return d&&p.reference?Math.hypot(d[0]-p.reference[0],d[1]-p.reference[1]):null}
+function draw(n){
+ i=Math.min(data.points.length-1,Math.max(0,n));el('seek').value=i;
+ const p=data.points[i],d=p[el('method').value],r=p.reference,dist=distance(p);
+ ctx.clearRect(0,0,960,540);ctx.lineWidth=2;
+ if(el('truth').checked&&r){ctx.strokeStyle='#00f4ff';ctx.strokeRect(r[0]/2-10,r[1]/2-10,20,20)}
+ if(d){ctx.strokeStyle='#ffae00';ctx.beginPath();ctx.arc(d[0]/2,d[1]/2,15,0,Math.PI*2);ctx.stroke()}
+ el('state').textContent='الإطار '+i+' · '+(!d?'لا يوجد تقدير':(dist===null?'لا يوجد مرجع':(dist<=20?'صحيح':'خاطئ')+' · الفرق '+dist.toFixed(1)+' بكسل')+' · درجة الكشف '+d[2].toFixed(2));
+}
+function update(){
+ const m=el('method').value,s=data.scores[m];
+ el('rows').innerHTML=Object.keys(names).map(k=>'<tr class="'+(k===m?'active':'')+'"><td>'+names[k]+'</td><td>'+data.scores[k].correct+'</td><td>'+data.scores[k].wrong+'</td><td>'+data.scores[k].missed+'</td></tr>').join('');
+ el('rate').textContent='نسبة المراكز الصحيحة للطريقة المختارة '+(100*s.correct/(s.correct+s.wrong+s.missed)).toFixed(1)+'%';draw(i);
+}
+function select(){v.pause();const key=el('clip').value;data=clips[key];i=0;v.src='results/comparison/'+key+'/source.webm';el('seek').max=data.points.length-1;update()}
+function seek(n){v.pause();draw(n);v.currentTime=i/data.fps}
+if (window.clips) {
+el('clip').onchange=select;el('method').onchange=update;el('truth').onchange=()=>draw(i);
+el('seek').oninput=e=>seek(+e.target.value);el('prev').onclick=()=>seek(i-1);el('next').onclick=()=>seek(i+1);
+el('speed').onchange=()=>v.playbackRate=+el('speed').value;v.onloadedmetadata=el('speed').onchange;
+el('play').onclick=()=>v.paused?v.play():v.pause();v.onplay=()=>el('play').textContent='إيقاف';v.onpause=()=>el('play').textContent='تشغيل';
+el('error').onclick=()=>{for(let j=1;j<=data.points.length;j++){let n=(i+j)%data.points.length;if(distance(data.points[n])>20){seek(n);break}}};
+v.onerror=()=>el('state').textContent='تعذّر فتح الفيديو. افتح الصفحة في Chrome أو Edge مع مجلد النتائج كاملًا.';
+select();
+if(v.requestVideoFrameCallback){const tick=(_,meta)=>{if(!v.paused)draw(Math.round(meta.mediaTime*data.fps));v.requestVideoFrameCallback(tick)};v.requestVideoFrameCallback(tick)}
+else v.ontimeupdate=()=>draw(Math.round(v.currentTime*data.fps));
+}
+</script></body></html>

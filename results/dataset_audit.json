@@ -1,0 +1,19 @@
+{
+  "train": {
+    "images": 2378,
+    "positive": 2288,
+    "boxes": 2321,
+    "empty": 90
+  },
+  "val": {
+    "images": 71,
+    "positive": 71,
+    "boxes": 71
+  },
+  "identical_images_across_splits": 0,
+  "weights": {
+    "football.pt": "24cf20a2584363cfa63180a9bcf0fa9afb34a9123462c28da7f31b8f34a1d991",
+    "initial.pt": "2204586a3aeba0595d8a08f2486ee304489afbe24d27c4b5c44560c0602c97ca",
+    "yolov8n.pt": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36"
+  }
+}
